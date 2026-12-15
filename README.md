@@ -1,5 +1,7 @@
 # MED Relations
 
+![MediaJel Engineering Notes — implementation patterns and lessons](assets/social-preview.png)
+
 Automated team delivery summaries, achievements, and release notes — deployed as a static site on GitHub Pages.
 
 ## Report folders
