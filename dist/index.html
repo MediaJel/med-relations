@@ -493,7 +493,7 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <span class="hdr-sep" aria-hidden="true">/</span>
   <span class="hdr-org">Engineering Team</span>
   <div class="hdr-space"></div>
-  <time class="hdr-date" datetime="2026-12-15T18:44:50.442Z">December 15, 2026</time>
+  <time class="hdr-date" datetime="2026-12-15T23:01:21.084Z">December 15, 2026</time>
   <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle light/dark mode">
     <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -503,10 +503,10 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <nav class="sidebar" aria-label="Page sections">
     <p class="sidebar-lbl" aria-hidden="true">Sections</p>
     
-<a href="#section-notes" class="nav-link" data-section="notes" aria-label="Engineering Notes: 1 reports">
+<a href="#section-notes" class="nav-link" data-section="notes" aria-label="Engineering Notes: 2 reports">
   <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 3.5L1.5 7.5L4 11.5M11 3.5L13.5 7.5L11 11.5M8.5 2.5L6.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <span class="nav-label">Engineering Notes</span>
-  <span class="nav-count" aria-hidden="true">1</span>
+  <span class="nav-count" aria-hidden="true">2</span>
 </a>
 
 <a href="#section-performance" class="nav-link" data-section="performance" aria-label="Team Delivery: 3 reports">
@@ -551,11 +551,76 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <div class="card-header">
     <div class="card-meta">
       <span class="badge badge--accent">Latest</span>
-      <span class="slug-pill">2026-12-15-snowplow-micro-training</span>
+      <span class="slug-pill">2026-12-15-white-label-reporting-widgets</span>
     </div>
-    <h3 class="card-title">Teaching Tracker Integrations with Snowplow Micro</h3>
+    <h3 class="card-title">White-Label Reporting in Five Minutes: Introducing Reporting Widgets</h3>
   </div>
-  <p>A tracking snippet can look correct and still fail in production. The script might load without sending an event, attach the wrong application ID, or emit a payload that fails schema validation. Finding those problems after deployment makes every integration slower and puts reporting data at risk.</p>
+  <p>Agencies should not have to build a new analytics frontend for every client. They need reporting that matches their brand, works with their data, and can be embedded in the tools they already operate.</p>
+<p>Today we are releasing <strong><a href="https://github.com/MediaJel/ad-reporting-widgets">MediaJel Reporting Widgets</a></strong> as an Apache-2.0 open-source package. It includes three production-inspired reporting components, a typed data-provider interface, six themes, responsive layouts, and printable reports.</p>
+<p><strong><a href="https://mediajel.github.io/ad-reporting-widgets/">Try the live agency demo</a></strong> or <strong><a href="assets/demo.webm">watch the recorded walkthrough</a></strong>.</p>
+<p><img src="assets/social-preview.png" alt="MediaJel Reporting Widgets social preview"></p>
+<h2>What is included</h2>
+<ul>
+<li><strong>KPI scorecards</strong> for spend, impressions, conversions, attributed revenue, and ROAS, with previous-period comparisons.</li>
+<li><strong>Performance charts</strong> for daily spend, impressions, conversions, revenue, or ROAS.</li>
+<li><strong>Breakdown tables</strong> for campaign, publisher, creative, or placement performance, with sorting and pagination.</li>
+</ul>
+<p>The package supports React and plain HTML through Web Components. It includes loading, error, and empty states, responsive layouts, print styling, and a complete synthetic agency with three fictional clients.</p>
+<h2>One typed data provider</h2>
+<p>The widgets do not require MediaJel services. Any API can supply data by implementing <code>ReportDataProvider</code>:</p>
+<pre><code class="language-ts">interface ReportDataProvider {
+  getKpis(query: ReportQuery): Promise&lt;Kpi[]&gt;
+  getPerformance(query: ReportQuery): Promise&lt;TimePoint[]&gt;
+  getBreakdown(query: ReportQuery, dimension: BreakdownDimension): Promise&lt;BreakdownRow[]&gt;
+}
+</code></pre>
+<p>This gives agencies a small integration surface. They can use their own reporting API, while the package handles rendering, theming, state management, sorting, pagination, and print output.</p>
+<p>The bundled demo provider uses deterministic synthetic data. It lets developers evaluate all three widgets, switch between clients and themes, test loading and error states, and inspect embed code without credentials.</p>
+<h2>From embed to client-ready report</h2>
+<p>The reporting flow is intentionally simple:</p>
+<pre><code class="language-text">Agency reporting API
+        ↓
+Typed data provider
+        ↓
+Normalized reporting data
+        ↓
+React and Web Component widgets
+        ↓
+Client-branded dashboards and print-ready reports
+</code></pre>
+<p>Agency developers can start with the demo provider, then replace it with an API-backed provider. Named providers can also be registered for plain-HTML embeds.</p>
+<h2>Built for real agency evaluation</h2>
+<p>The demo includes:</p>
+<ul>
+<li>Client and theme switching</li>
+<li>Date-range and metric controls</li>
+<li>Campaign, publisher, creative, and placement breakdowns</li>
+<li>Sorting and pagination</li>
+<li>Loading, error, and empty states</li>
+<li>Printable client reports</li>
+<li>Copyable Web Component embed code</li>
+</ul>
+<p><img src="assets/demo-dashboard.png" alt="An agency dashboard built with reporting widgets"></p>
+<h2>Engineering boundaries</h2>
+<p>The public package is self-contained and uses no production services, customer records, private repository history, or credentials. Hosted MediaJel supplies managed connectors, production attribution, multi-tenant permissions, and white-label client reporting.</p>
+<p>That separation lets agencies evaluate the frontend independently and adopt hosted data capabilities when they are ready.</p>
+<h2>Try it</h2>
+<ul>
+<li><strong><a href="https://mediajel.github.io/ad-reporting-widgets/">Live demo</a></strong></li>
+<li><strong><a href="https://github.com/MediaJel/ad-reporting-widgets">Repository and quickstart</a></strong></li>
+<li><strong><a href="https://github.com/MediaJel/ad-reporting-widgets/blob/main/docs/data-provider.md">Data-provider guide</a></strong></li>
+<li><strong><a href="assets/demo.webm">Recorded walkthrough</a></strong></li>
+</ul>
+<p>The package includes 15 unit and rendering tests, production build checks, and browser validation for client controls, pagination, failure states, mobile layout, and print output. The live demo is deployed through GitHub Pages.</p>
+</div><div class="archive">
+<details class="accordion">
+  <summary class="accordion-summary">
+    <svg class="accordion-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="slug-pill">2026-12-15-snowplow-micro-training</span>
+    <span class="accordion-title">Teaching Tracker Integrations with Snowplow Micro</span>
+  </summary>
+
+  <div class="report-body"><p>A tracking snippet can look correct and still fail in production. The script might load without sending an event, attach the wrong application ID, or emit a payload that fails schema validation. Finding those problems after deployment makes every integration slower and puts reporting data at risk.</p>
 <p>We built an interactive training environment that tests tracker integrations against a real local Snowplow pipeline. It combines the MediaJel universal tag, hands-on lessons, and Snowplow Micro in one Docker-backed development stack.</p>
 <p><img src="assets/integrations-training.png" alt="MediaJel Integrations training environment"></p>
 <p><strong><a href="assets/snowplow-micro-demo.webm">Watch the 17-second lesson demo</a></strong></p>
@@ -619,8 +684,8 @@ Lesson-specific validation checks
 <p>The full source, local setup, tracker parameters, privacy behavior, and deployment documentation are in <a href="https://github.com/MediaJel/mediajel-tracker">MediaJel/mediajel-tracker</a>.</p>
 <p>To stop the local Micro container after a session:</p>
 <pre><code class="language-bash">bun run micro:down
-</code></pre>
-</div>
+</code></pre></div>
+</details></div>
 </section>
 
 <section class="section" id="section-performance" aria-labelledby="section-title-performance">
@@ -674,7 +739,7 @@ Lesson-specific validation checks
     <span class="slug-pill">2026-W21</span>
     <span class="accordion-title">Team Delivery — 2026-W21</span>
   </summary>
-  
+
   <div class="report-body"><h1>Team Delivery — 2026-W21</h1>
 <p>Period: 2026-05-16 → 2026-05-23</p>
 <h2>Summary</h2>
@@ -710,7 +775,7 @@ Lesson-specific validation checks
     <span class="slug-pill">2026-W20</span>
     <span class="accordion-title">Team Delivery — 2026-W20</span>
   </summary>
-  
+
   <div class="report-body"><h1>Team Delivery — 2026-W20</h1>
 <p>Period: 2026-05-11 → 2026-05-17</p>
 <h2>Summary</h2>

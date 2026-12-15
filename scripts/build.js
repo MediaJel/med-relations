@@ -267,7 +267,7 @@ function renderAccordion(r, extraContent = '') {
     <span class="slug-pill">${esc(r.slug)}</span>
     <span class="accordion-title">${esc(r.title)}</span>
   </summary>
-  ${extraContent}
+${extraContent.trim() ? `\n  ${extraContent.trim()}` : ''}
   <div class="report-body">${r.html}</div>
 </details>`;
 }
