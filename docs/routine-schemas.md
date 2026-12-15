@@ -7,7 +7,7 @@ NodeEngineer should implement the agent execution logic against these schema con
 
 ## DevPerformanceAgent
 
-**Purpose:** Query the GitHub Project board each week, count tickets closed or moved to QA per engineer, generate a Markdown performance summary, and commit it to `reports/performance/YYYY-WNN.md`.
+**Purpose:** Query the GitHub Project board each week, calculate aggregate team delivery totals, summarize engineering themes, and commit a public-safe report to `reports/performance/YYYY-WNN.md`.
 
 **Routine config (Paperclip API payload):**
 
@@ -15,7 +15,7 @@ NodeEngineer should implement the agent execution logic against these schema con
 {
   "name": "DevPerformanceAgent — Weekly",
   "agentId": "<DevPerformanceAgent agent ID>",
-  "description": "Generates a weekly developer performance report from GitHub project board activity.",
+  "description": "Generates a weekly aggregate team delivery report from GitHub project board activity.",
   "triggers": [
     {
       "kind": "schedule",
@@ -26,7 +26,7 @@ NodeEngineer should implement the agent execution logic against these schema con
   "concurrencyPolicy": "forbid",
   "catchUpPolicy": "skip",
   "executionIssueTitle": "DevPerformanceAgent — Weekly Run {{date}}",
-  "executionIssueDescription": "Automatic weekly run. Agent will:\n1. Query GitHub project board for the previous 7-day window.\n2. Aggregate closed/QA-moved tickets per assignee.\n3. Commit `reports/performance/{{isoWeek}}.md` to med-relations.\n4. Trigger GitHub Actions Pages rebuild."
+  "executionIssueDescription": "Automatic weekly run. Agent will:\n1. Query GitHub project board for the previous 7-day window.\n2. Aggregate closed/QA-moved tickets across the team.\n3. Summarize engineering themes without individual rankings, customer names, or private ticket links.\n4. Commit `reports/performance/{{isoWeek}}.md` to med-relations.\n5. Trigger GitHub Actions Pages rebuild."
 }
 ```
 
@@ -35,27 +35,22 @@ NodeEngineer should implement the agent execution logic against these schema con
 File committed to `reports/performance/` with this structure:
 
 ```markdown
-# Dev Performance — Week YYYY-WNN
+# Team Delivery — YYYY-WNN
 
 Period: YYYY-MM-DD → YYYY-MM-DD
 
 ## Summary
 
-| Engineer | Closed | Moved to QA | Total |
+| Team | Closed | Moved to QA | Total |
 |---|---|---|---|
-| Alice | 5 | 3 | 8 |
-| Bob | 4 | 2 | 6 |
+| Engineering team | 9 | 5 | 14 |
 
-## Highlights
+## Engineering highlights
 
-- ... (top contributors, notable tickets)
-
-## Details
-
-### Alice
-- [MED-101](/MED/issues/MED-101) — Title
-- ...
+- ... (aggregate outcomes and engineering themes)
 ```
+
+Public reports must not contain individual rankings or performance metrics, customer names, campaign identifiers, private ticket links, credentials, production topology, partner-confidential details, or reusable security exploitation details.
 
 **Required GitHub token scopes:** `project:read`, `repo:read`
 
