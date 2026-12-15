@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediaJel Relations</title>
-  <meta name="description" content="Team delivery summaries, achievements, and release notes from MediaJel Engineering.">
+  <meta name="description" content="Engineering notes, team delivery summaries, achievements, and release notes from MediaJel Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>
@@ -493,7 +493,7 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <span class="hdr-sep" aria-hidden="true">/</span>
   <span class="hdr-org">Engineering Team</span>
   <div class="hdr-space"></div>
-  <time class="hdr-date" datetime="2026-12-15T08:03:51.633Z">December 15, 2026</time>
+  <time class="hdr-date" datetime="2026-12-15T08:54:43.164Z">December 15, 2026</time>
   <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle light/dark mode">
     <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -503,6 +503,12 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <nav class="sidebar" aria-label="Page sections">
     <p class="sidebar-lbl" aria-hidden="true">Sections</p>
     
+<a href="#section-notes" class="nav-link" data-section="notes" aria-label="Engineering Notes: 1 reports">
+  <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 3.5L1.5 7.5L4 11.5M11 3.5L13.5 7.5L11 11.5M8.5 2.5L6.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="nav-label">Engineering Notes</span>
+  <span class="nav-count" aria-hidden="true">1</span>
+</a>
+
 <a href="#section-performance" class="nav-link" data-section="performance" aria-label="Team Delivery: 3 reports">
   <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 10.5L4.5 7l3 3L11 4.5l3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <span class="nav-label">Team Delivery</span>
@@ -533,6 +539,90 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
   <div>
     <main class="main" id="main-content">
       
+<section class="section" id="section-notes" aria-labelledby="section-title-notes">
+  <header class="section-hd">
+    <div class="section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 3.5L1.5 7.5L4 11.5M11 3.5L13.5 7.5L11 11.5M8.5 2.5L6.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div>
+      <h2 class="section-title" id="section-title-notes">Engineering Notes</h2>
+      <p class="section-desc">Technical deep dives, implementation patterns, and lessons learned</p>
+    </div>
+  </header>
+  <div class="featured-card">
+  <div class="card-header">
+    <div class="card-meta">
+      <span class="badge badge--accent">Latest</span>
+      <span class="slug-pill">2026-12-15-snowplow-micro-training</span>
+    </div>
+    <h3 class="card-title">Teaching Tracker Integrations with Snowplow Micro</h3>
+  </div>
+  <p>A tracking snippet can look correct and still fail in production. The script might load without sending an event, attach the wrong application ID, or emit a payload that fails schema validation. Finding those problems after deployment makes every integration slower and puts reporting data at risk.</p>
+<p>We built an interactive training environment that tests tracker integrations against a real local Snowplow pipeline. It combines the MediaJel universal tag, hands-on lessons, and Snowplow Micro in one Docker-backed development stack.</p>
+<p><img src="assets/integrations-training.png" alt="MediaJel Integrations training environment"></p>
+<p><strong><a href="assets/snowplow-micro-demo.webm">Watch the 17-second lesson demo</a></strong></p>
+<h2>The problem with testing snippets in isolation</h2>
+<p>A browser console can confirm that a function ran, but that is only one part of an integration. We also need to know:</p>
+<ul>
+<li>Did the tag emit an event?</li>
+<li>Did the collector receive it?</li>
+<li>Does the event contain the expected application ID and properties?</li>
+<li>Does its payload validate against the expected Iglu schema?</li>
+<li>Did invalid events get quarantined instead of silently reaching reporting?</li>
+</ul>
+<p>Answering those questions requires the event pipeline, not just the snippet.</p>
+<h2>Our approach: run the real pipeline locally</h2>
+<p>The trainer starts with two commands:</p>
+<pre><code class="language-bash">bun install
+bun run dev
+</code></pre>
+<p>The development orchestrator then:</p>
+<ol>
+<li>Synchronizes the Iglu schemas used by MediaJel events.</li>
+<li>Starts Snowplow Micro through Docker Compose.</li>
+<li>Waits for Micro to become healthy.</li>
+<li>Builds the universal tracker.</li>
+<li>Launches the interactive training site.</li>
+</ol>
+<p>Open <code>http://localhost:4321</code> to start a lesson. Micro is available through the same origin, with its API proxied at <code>http://localhost:9090/micro</code>.</p>
+<p>The event flow looks like this:</p>
+<pre><code class="language-text">Learner&#39;s integration code
+        ↓
+Sandboxed iframe running the real MediaJel tag
+        ↓
+Same-origin /analytics/track endpoint
+        ↓
+Snowplow Micro collector and schema validation
+        ↓
+Good and bad event streams
+        ↓
+Lesson-specific validation checks
+</code></pre>
+<p>Serving the training application, tracker, and collector proxy on one origin keeps the browser setup simple. It also mirrors the first-party collection path we want integrations to use.</p>
+<h2>A lesson checks behavior, not just code</h2>
+<p>The first lesson asks the learner to add a script tag:</p>
+<pre><code class="language-html">&lt;script src=&quot;https://tags.cnna.io/?appId=mj-training-tag&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>The sandbox replaces the production tag and collector with their local equivalents while preserving the learner&#39;s integration code. The lesson then checks that:</p>
+<ol>
+<li>The tag loaded and emitted a <code>page_view</code>.</li>
+<li>The event has a real application ID instead of a placeholder.</li>
+<li>The application ID matches <code>mj-training-tag</code>.</li>
+</ol>
+<p>The learner sees both the checks and the events returned by Micro. This makes a missing or malformed event visible immediately.</p>
+<p><img src="assets/snowplow-lesson-passed.png" alt="A completed lesson with three passing checks and events returned by Snowplow Micro"></p>
+<p>Later lessons use the same pattern for transactions, sign-ups, cart events, dataLayer listeners, network calls, iframes, impressions, and custom tags. The course currently contains 12 lessons and takes roughly 30 minutes.</p>
+<h2>Engineering lessons from building the trainer</h2>
+<p><strong>Use the real event pipeline for integration tests.</strong> A simulated collector is useful for unit tests, but schema validation and collector behavior belong in the test path when the integration depends on them.</p>
+<p><strong>Keep test data synthetic and application-specific.</strong> Each lesson uses a training application ID and resets Micro before running. Results remain repeatable and do not depend on production traffic.</p>
+<p><strong>Grade outcomes that matter to the integration.</strong> The validators inspect event types and properties returned by Micro rather than checking whether the learner typed an exact solution.</p>
+<p><strong>Make the feedback immediate.</strong> The event inspector and the validation checks appear together, so the learner can connect an implementation mistake with its effect on the pipeline.</p>
+<h2>Try it</h2>
+<p>The full source, local setup, tracker parameters, privacy behavior, and deployment documentation are in <a href="https://github.com/MediaJel/mediajel-tracker">MediaJel/mediajel-tracker</a>.</p>
+<p>To stop the local Micro container after a session:</p>
+<pre><code class="language-bash">bun run micro:down
+</code></pre>
+</div>
+</section>
+
 <section class="section" id="section-performance" aria-labelledby="section-title-performance">
   <header class="section-hd">
     <div class="section-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 10.5L4.5 7l3 3L11 4.5l3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -541,8 +631,7 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
       <p class="section-desc">Aggregate team outcomes and engineering highlights</p>
     </div>
   </header>
-  
-<div class="featured-card">
+  <div class="featured-card">
   <div class="card-header">
     <div class="card-meta">
       <span class="badge badge--accent">Latest</span>
@@ -766,8 +855,7 @@ html[data-theme="dark"] .ach-cat-count { background: rgba(255,255,255,.12); }
       <p class="section-desc">Full versioned changelog, newest first</p>
     </div>
   </header>
-  
-<div class="release-list" role="list">
+  <div class="release-list" role="list">
   
 <article class="release-card release-card--latest" role="listitem">
   <div class="release-header">

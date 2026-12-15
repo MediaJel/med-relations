@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdir, readFile, writeFile, mkdir, copyFile } from 'fs/promises';
+import { readdir, readFile, writeFile, mkdir, cp } from 'fs/promises';
 import { join, basename, extname, resolve } from 'path';
 import { marked } from 'marked';
 
@@ -8,6 +8,12 @@ const REPORTS_DIR = join(ROOT, 'reports');
 const DIST_DIR = join(ROOT, 'dist');
 
 const SECTIONS = [
+  {
+    key: 'notes',
+    label: 'Engineering Notes',
+    desc: 'Technical deep dives, implementation patterns, and lessons learned',
+    icon: `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M4 3.5L1.5 7.5L4 11.5M11 3.5L13.5 7.5L11 11.5M8.5 2.5L6.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
   {
     key: 'performance',
     label: 'Team Delivery',
@@ -441,6 +447,14 @@ function renderAchievementsSection(reports, latestStats) {
   return `${featured}${archived ? `<div class="archive">${archived}</div>` : ''}`;
 }
 
+function renderNotesSection(reports) {
+  const articles = reports.map(r => ({
+    ...r,
+    html: r.html.replace(/^<h1>[\s\S]*?<\/h1>/, '').trim(),
+  }));
+  return renderPerformanceSection(articles);
+}
+
 function renderReleasesSection(reports) {
   return `
 <div class="release-list" role="list">
@@ -464,6 +478,7 @@ function renderReleasesSection(reports) {
 
 function renderSection(s, reports, extra) {
   const renderers = {
+    notes: renderNotesSection,
     performance: renderPerformanceSection,
     achievements: (rpts) => renderAchievementsSection(rpts, extra),
     releases: renderReleasesSection,
@@ -481,7 +496,7 @@ function renderSection(s, reports, extra) {
       <p class="section-desc">${s.desc}</p>
     </div>
   </header>
-  ${content}
+  ${content.trim()}
 </section>`;
 }
 
@@ -1103,7 +1118,7 @@ function generateHTML(data, htmlAchievementCount, latestStats) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediaJel Relations</title>
-  <meta name="description" content="Team delivery summaries, achievements, and release notes from MediaJel Engineering.">
+  <meta name="description" content="Engineering notes, team delivery summaries, achievements, and release notes from MediaJel Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>${getCSS()}</style>
@@ -1612,6 +1627,7 @@ ${getAchievementsJS()}
 
 async function build() {
   await mkdir(DIST_DIR, { recursive: true });
+  await cp(join(ROOT, 'assets'), join(DIST_DIR, 'assets'), { recursive: true });
   const results = await Promise.all(SECTIONS.map(s => readReports(s.key)));
   const data = Object.fromEntries(SECTIONS.map((s, i) => [s.key, results[i]]));
   for (const s of SECTIONS) {

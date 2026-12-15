@@ -6,6 +6,7 @@ Automated team delivery summaries, achievements, and release notes — deployed 
 
 | Folder | Content | Cadence |
 |---|---|---|
+| `reports/notes/` | Technical deep dives, implementation patterns, and lessons learned | Per article |
 | `reports/performance/` | Aggregate team delivery summaries and engineering highlights | Weekly |
 | `reports/achievements/` | Team achievements based on closed tickets | Weekly |
 | `reports/releases/` | Release notes for each production deployment | Per release |
@@ -13,6 +14,7 @@ Automated team delivery summaries, achievements, and release notes — deployed 
 ## File naming convention
 
 ```
+reports/notes/YYYY-MM-DD-slug.md       # e.g. 2026-12-15-snowplow-micro-training.md
 reports/performance/YYYY-WNN.md        # e.g. 2026-W21.md
 reports/achievements/YYYY-WNN.md
 reports/releases/vX.Y.Z.md             # e.g. v1.4.0.md
