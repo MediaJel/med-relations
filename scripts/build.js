@@ -10,8 +10,8 @@ const DIST_DIR = join(ROOT, 'dist');
 const SECTIONS = [
   {
     key: 'performance',
-    label: 'Weekly Performance',
-    desc: 'Developer velocity and ticket metrics by week',
+    label: 'Team Delivery',
+    desc: 'Aggregate team outcomes and engineering highlights',
     icon: `<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 10.5L4.5 7l3 3L11 4.5l3.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   },
   {
@@ -190,32 +190,6 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-function parsePerformanceTable(raw) {
-  const lines = raw.split('\n');
-  const headerIdx = lines.findIndex(
-    l => l.includes('| Engineer') || l.includes('|Engineer'),
-  );
-  if (headerIdx === -1) return null;
-  const rows = [];
-  for (let i = headerIdx + 2; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line.startsWith('|')) break;
-    const cols = line
-      .split('|')
-      .filter(c => c.trim())
-      .map(c => c.trim());
-    if (cols.length >= 4) {
-      rows.push({
-        engineer: cols[0],
-        closed: parseInt(cols[1], 10) || 0,
-        qa: parseInt(cols[2], 10) || 0,
-        total: parseInt(cols[3], 10) || 0,
-      });
-    }
-  }
-  return rows.length > 0 ? rows : null;
-}
-
 function parseAchievementsStats(raw) {
   const section = raw.split(/^## By the numbers/m)[1];
   if (!section) return null;
@@ -268,55 +242,6 @@ function renderAchievementStatGrid(stats) {
 
 // ─── Component renderers ──────────────────────────────────────────────────────
 
-function renderLeaderboard(rows) {
-  if (!rows || rows.length === 0) return '';
-  const engineers = rows.filter(r => r.engineer.toLowerCase() !== 'unassigned');
-  const maxTotal = Math.max(...rows.map(r => r.total), 1);
-  const totalClosed = rows.reduce((s, r) => s + r.closed, 0);
-  const totalQA = rows.reduce((s, r) => s + r.qa, 0);
-  const medals = ['🥇', '🥈', '🥉'];
-
-  const statGrid = `
-<div class="stat-grid">
-  <div class="stat-card"><span class="stat-val">${totalClosed + totalQA}</span><span class="stat-lbl">Total tickets</span></div>
-  <div class="stat-card"><span class="stat-val stat-val--green">${totalClosed}</span><span class="stat-lbl">Closed</span></div>
-  <div class="stat-card"><span class="stat-val stat-val--orange">${totalQA}</span><span class="stat-lbl">Moved to QA</span></div>
-  <div class="stat-card"><span class="stat-val">${engineers.length}</span><span class="stat-lbl">Engineers</span></div>
-</div>`;
-
-  const devRows = engineers.slice(0, 12).map((row, idx) => {
-    const pct = Math.max(4, Math.round((row.total / maxTotal) * 100));
-    const rankEl = idx < 3
-      ? `<span class="rank-medal" aria-label="rank ${idx + 1}">${medals[idx]}</span>`
-      : `<span class="rank-num" aria-label="rank ${idx + 1}">${idx + 1}</span>`;
-    return `
-<div class="dev-row${idx === 0 ? ' dev-row--top' : ''}">
-  <div class="dev-rank">${rankEl}</div>
-  <div class="dev-body">
-    <div class="dev-name-row">
-      <span class="dev-name">${esc(row.engineer)}</span>
-      <div class="dev-stats">
-        <span class="tag tag--green">${row.closed} closed</span>
-        <span class="tag tag--orange">${row.qa} QA</span>
-        <span class="dev-total">${row.total}</span>
-      </div>
-    </div>
-    <div class="dev-bar-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(row.engineer)}: ${row.total} tickets">
-      <div class="dev-bar" style="width:${pct}%"></div>
-    </div>
-  </div>
-</div>`;
-  }).join('');
-
-  return `
-<div class="leaderboard">
-  ${statGrid}
-  <div class="dev-list" role="list" aria-label="Developer leaderboard">
-    ${devRows}
-  </div>
-</div>`;
-}
-
 function renderExpandToggle(html) {
   return `
 <details class="expand-details">
@@ -367,15 +292,8 @@ function renderEmptyState(label) {
 
 function renderPerformanceSection(reports) {
   const latest = reports[0];
-  const rows = parsePerformanceTable(latest.raw);
-  const featured = renderFeaturedCard(
-    latest,
-    `${renderLeaderboard(rows)}${renderExpandToggle(latest.html)}`,
-  );
-  const archived = reports.slice(1).map(r => {
-    const lb = renderLeaderboard(parsePerformanceTable(r.raw));
-    return renderAccordion(r, lb);
-  }).join('');
+  const featured = renderFeaturedCard(latest, latest.html);
+  const archived = reports.slice(1).map(r => renderAccordion(r)).join('');
   return `${featured}${archived ? `<div class="archive">${archived}</div>` : ''}`;
 }
 
@@ -1185,7 +1103,7 @@ function generateHTML(data, htmlAchievementCount, latestStats) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediaJel Relations</title>
-  <meta name="description" content="Weekly performance dashboard, achievements wall, and release notes for the MediaJel engineering team.">
+  <meta name="description" content="Team delivery summaries, achievements, and release notes from MediaJel Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>${getCSS()}</style>
