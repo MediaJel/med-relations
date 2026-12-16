@@ -98,5 +98,6 @@ See [`docs/routine-schemas.md`](docs/routine-schemas.md) for Paperclip routine c
 ## 🔗 Explore more
 
 - **Live journal:** https://mediajel.github.io/med-relations/
+- **For agencies and channel partners:** [Explore the MediaJel partner platform](https://mediajel.github.io/channel-partner-landing/)
 - **Open-source projects:** [Universal Tracker](https://github.com/MediaJel/mediajel-tracker) · [Reporting Widgets](https://github.com/MediaJel/ad-reporting-widgets) · [AI PR Review](https://github.com/MediaJel/ai-pr-review)
 - **Engineering team:** https://github.com/MediaJel
