@@ -6,7 +6,7 @@ Today we are releasing **[MediaJel Reporting Widgets](https://github.com/MediaJe
 
 **[Try the live agency demo](https://mediajel.github.io/ad-reporting-widgets/)** or **[watch the recorded walkthrough](assets/demo.webm)**.
 
-![MediaJel Reporting Widgets social preview](assets/social-preview.png)
+![MediaJel Reporting Widgets social preview](assets/reporting-widgets-social-preview.png)
 
 ## What is included
 
